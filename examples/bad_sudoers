@@ -1,0 +1,20 @@
+# Deliberately weak sudoers file for testing sudoerslint.
+# Do NOT install this file on a real system.
+
+Defaults	!env_reset
+Defaults	env_keep += "LD_PRELOAD LD_LIBRARY_PATH"
+Defaults:deploy	!authenticate
+Defaults	secure_path="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin"
+
+Cmnd_Alias	EDITORS = /usr/bin/vim, /usr/bin/less
+User_Alias	OPS = alice, bob
+
+root	ALL=(ALL:ALL) ALL
+%sudo	ALL=(ALL:ALL) ALL
+OPS	ALL=(ALL) ALL
+deploy	ALL=(root) NOPASSWD: ALL
+backup	ALL=(root) NOPASSWD: /usr/bin/tar, \
+		/bin/cat /var/log/*
+web	ALL=(root) /usr/bin/find, /usr/bin/python3, EDITORS
+
+@includedir /etc/sudoers.d

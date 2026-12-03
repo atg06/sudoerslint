@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sudoerslint"
+version = "0.1.0"
+description = "Offline sudoers risk checker (standard library only)"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "atg06" }]
+requires-python = ">=3.9"
+dependencies = []
+
+[project.scripts]
+sudoerslint = "sudoerslint.cli:main"
+
+[tool.setuptools]
+packages = ["sudoerslint"]

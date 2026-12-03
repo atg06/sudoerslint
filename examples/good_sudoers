@@ -1,0 +1,12 @@
+# A conservative sudoers file. sudoerslint reports only info findings here.
+
+Defaults	env_reset
+Defaults	use_pty
+Defaults	secure_path="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin"
+
+Cmnd_Alias	SERVICES = /usr/bin/systemctl restart nginx, \
+			   /usr/bin/systemctl reload nginx
+
+root	ALL=(ALL:ALL) ALL
+%sudo	ALL=(ALL:ALL) ALL
+web	ALL=(root) SERVICES, sudoedit /etc/nginx/nginx.conf
