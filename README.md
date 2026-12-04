@@ -23,9 +23,12 @@ and exits non-zero when it finds problems, so it fits in CI or config reviews.
 ## Install
 
 ```sh
-git clone https://github.com/atg06/sudoerslint && cd sudoerslint
-python -m pip install .        # optional; provides the `sudoerslint` command
+pip install git+https://github.com/atg06/sudoerslint
 ```
+
+Or from a clone: `git clone https://github.com/atg06/sudoerslint && cd sudoerslint && pip install .`
+
+> **Install only from this GitHub repository.** We have no PyPI account, so `sudoerslint` is not on PyPI. A package with the same name there is not ours; do not use `pip install sudoerslint`.
 
 Without installing, run it from the project folder with `python -m sudoerslint`.
 
