@@ -23,7 +23,7 @@ and exits non-zero when it finds problems, so it fits in CI or config reviews.
 ## Install
 
 ```sh
-git clone <this repo> && cd sudoerslint
+git clone https://github.com/atg06/sudoerslint && cd sudoerslint
 python -m pip install .        # optional; provides the `sudoerslint` command
 ```
 
