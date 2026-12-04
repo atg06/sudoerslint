@@ -12,6 +12,10 @@ authors = [{ name = "atg06" }]
 requires-python = ">=3.9"
 dependencies = []
 
+[project.urls]
+Homepage = "https://github.com/atg06/sudoerslint"
+Issues = "https://github.com/atg06/sudoerslint/issues"
+
 [project.scripts]
 sudoerslint = "sudoerslint.cli:main"
 

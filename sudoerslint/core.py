@@ -494,6 +494,10 @@ def audit_parsed(cfg: ParsedSudoers, assume_use_pty: bool = False) -> list[Findi
                 findings.append(Finding("SUDO006", "high",
                                         f"env_keep preserves {', '.join(hit)}; this allows loading "
                                         f"attacker controlled libraries{scope}", d.line, d.text))
+        elif d.name == "setenv" and not d.negated:
+            findings.append(Finding("SUDO006", "high",
+                                    f"setenv lets the user pass any environment variable "
+                                    f"(e.g. LD_PRELOAD) to the command{scope}", d.line, d.text))
         elif d.name == "use_pty" and d.negated:
             findings.append(Finding("SUDO007", "low",
                                     f"!use_pty disables the pseudo-terminal{scope}", d.line, d.text))
@@ -532,6 +536,11 @@ def audit_parsed(cfg: ParsedSudoers, assume_use_pty: bool = False) -> list[Findi
                                             f"{who} has full root privileges: ({runas}) ALL",
                                             spec.line, spec.text))
                 continue
+            if "SETENV" in c.tags:
+                findings.append(Finding("SUDO006", "high",
+                                        f"SETENV: on '{c.command}' lets {who} pass any environment "
+                                        "variable (e.g. LD_PRELOAD) to the command",
+                                        spec.line, spec.text))
             findings += _literal_command_checks(c.command, "", spec.line, spec.text)
 
     findings.sort(key=lambda f: (-SEV_RANK[f.severity], f.line or 0, f.rule))

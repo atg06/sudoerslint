@@ -135,6 +135,25 @@ class Sudo006EnvironmentTests(unittest.TestCase):
         self.assertTrue(found("Defaults env_keep=LD_LIBRARY_PATH\n", "SUDO006"))
         self.assertTrue(found('Defaults env_keep += "HOME LD_*"\n', "SUDO006"))
 
+    def test_setenv_default_and_tag(self):
+        # sudoers(5): with setenv/SETENV, variables set on the command line
+        # bypass env_check, env_delete and env_keep.
+        self.assertTrue(found("Defaults setenv\n", "SUDO006"))
+        self.assertTrue(found("Defaults:alice setenv\n", "SUDO006"))
+        fs = found("alice ALL=(root) SETENV: /opt/backup.sh\n", "SUDO006")
+        self.assertEqual(len(fs), 1)
+        self.assertEqual(fs[0].severity, "high")
+        # the tag carries over to the following commands on the line
+        self.assertEqual(len(found("alice ALL=(root) SETENV: /bin/true, /opt/backup.sh\n", "SUDO006")), 2)
+
+    def test_nosetenv_not_flagged(self):
+        self.assertFalse(found("Defaults !setenv\n", "SUDO006"))
+        self.assertFalse(found("alice ALL=(root) NOSETENV: /opt/backup.sh\n", "SUDO006"))
+        # NOSETENV cancels the carried-over SETENV tag for later commands
+        fs = found("alice ALL=(root) SETENV: /bin/true, NOSETENV: /opt/a.sh\n", "SUDO006")
+        self.assertEqual(len(fs), 1)
+        self.assertIn("/bin/true", fs[0].message)
+
     def test_safe_env_settings_not_flagged(self):
         text = ('Defaults env_reset\n'
                 'Defaults env_keep += "COLORS DISPLAY HOSTNAME"\n'

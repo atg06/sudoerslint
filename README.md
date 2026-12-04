@@ -81,7 +81,7 @@ Exit codes: `0` no finding at or above `--fail-on` (default `medium`),
 | SUDO003 | medium | `*` wildcard in a command path or arguments, or a directory (`/usr/sbin/`) as command |
 | SUDO004 | high | command that can start a shell or run code: shells, `su`, `vi`/`vim`/`nvim`/`view`/`ed`/`emacs`/`nano`, `less`/`more`/`man`, `python*`/`perl*`/`ruby*`/`lua*`/`php*`/`node`, `awk` variants, `find`, `env`, `xargs`, `tar`, `zip`, `git`, `busybox` |
 | SUDO005 | high | `Defaults !authenticate` (global or scoped) |
-| SUDO006 | high | `Defaults !env_reset`, or `env_keep` (`=` / `+=`) containing `LD_PRELOAD`, `LD_LIBRARY_PATH` or a matching wildcard such as `LD_*` |
+| SUDO006 | high | `Defaults !env_reset`, `Defaults setenv`, the `SETENV:` tag on a command, or `env_keep` (`=` / `+=`) containing `LD_PRELOAD`, `LD_LIBRARY_PATH` or a matching wildcard such as `LD_*` |
 | SUDO007 | low | `Defaults !use_pty`, or a file with global `Defaults` lines that never sets `use_pty` |
 | SUDO008 | info | `#include`, `#includedir`, `@include`, `@includedir` (not followed) |
 | SUDO900 | info | line that could not be parsed |
