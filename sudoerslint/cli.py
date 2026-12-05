@@ -20,8 +20,8 @@ def build_parser() -> argparse.ArgumentParser:
                     "does not validate syntax and does not replace visudo -c.",
     )
     p.add_argument("paths", nargs="*", default=[DEFAULT_PATH],
-                   help=f"sudoers files or directories such as /etc/sudoers.d "
-                        f"(default: {DEFAULT_PATH})")
+                   help=f"sudoers files or directories such as /etc/sudoers.d; '-' reads "
+                        f"standard input (default: {DEFAULT_PATH})")
     p.add_argument("--format", choices=("text", "json"), default="text")
     p.add_argument("--json", dest="format", action="store_const", const="json",
                    help="shortcut for --format json")
@@ -76,7 +76,8 @@ def main(argv: list[str] | None = None) -> int:
     parsed = {}
     for path in files:
         try:
-            parsed[path] = parse_sudoers(read_file(path))
+            text = sys.stdin.read() if path == "-" else read_file(path)
+            parsed[path] = parse_sudoers(text)
         except OSError as exc:
             errors.append((path, exc.strerror or str(exc)))
     for path, msg in errors:

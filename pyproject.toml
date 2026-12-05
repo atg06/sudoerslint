@@ -9,7 +9,7 @@ description = "Offline sudoers risk checker (standard library only)"
 readme = "README.md"
 license = { text = "MIT" }
 authors = [{ name = "atg06" }]
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 dependencies = []
 
 [project.urls]

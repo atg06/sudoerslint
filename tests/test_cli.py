@@ -120,6 +120,13 @@ class CliTests(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertIn("no findings", out)
 
+    def test_stdin_dash(self):
+        from unittest import mock
+        with mock.patch("sys.stdin", io.StringIO("deploy ALL=(root) NOPASSWD: ALL\n")):
+            code, out, _ = run(["-", "--json"])
+        self.assertEqual(code, 1)
+        self.assertIn("SUDO001", [f["rule"] for f in json.loads(out)["-"]])
+
 
 if __name__ == "__main__":
     unittest.main()

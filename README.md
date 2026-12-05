@@ -4,7 +4,7 @@ Offline risk checker for sudoers files (`/etc/sudoers` and `/etc/sudoers.d/*`).
 It reads local files, reports risky rules with a severity and line number,
 and exits non-zero when it finds problems, so it fits in CI or config reviews.
 
-- Python 3.9+, standard library only, no dependencies.
+- Python 3.10+, standard library only, no dependencies.
 - Reads local files only. No network access, does not run `sudo` or `visudo`,
   does not change any file.
 
@@ -41,6 +41,7 @@ sudoerslint --json examples/bad_sudoers      # same as --format json
 sudoerslint --min-severity medium sudoers    # hide low/info
 sudoerslint --fail-on high sudoers           # exit 1 only for high findings
 sudoerslint --all-files /etc/sudoers.d       # also names with '.' or '~'
+sudo cat /etc/sudoers | sudoerslint -        # read standard input; the checker itself runs without root
 ```
 
 `/etc/sudoers` is usually readable by root only; reading it needs the same
