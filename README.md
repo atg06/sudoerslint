@@ -141,4 +141,6 @@ python -m unittest discover -s tests -v
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
+Apache-2.0, see [LICENSE](LICENSE).
+
+Previously released under MIT; since 2026-12-17 licensed under Apache-2.0.

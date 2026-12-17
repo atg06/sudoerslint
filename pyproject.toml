@@ -7,7 +7,7 @@ name = "sudoerslint"
 version = "0.1.0"
 description = "Offline sudoers risk checker (standard library only)"
 readme = "README.md"
-license = { text = "MIT" }
+license = { text = "Apache-2.0" }
 authors = [{ name = "atg06" }]
 requires-python = ">=3.10"
 dependencies = []
